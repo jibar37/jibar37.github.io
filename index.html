@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mengarahkan...</title>
+</head>
+<body style="font-family:sans-serif; text-align:center; padding-top:60px;">
+  <p id="msg">Memeriksa token aktif...</p>
+  <script>
+    const GAS_API = "https://script.google.com/macros/s/DEPLOYMENT_ID_APP_B_ANDA/exec?format=json";
+
+    fetch(GAS_API)
+      .then(r => r.json())
+      .then(data => {
+        if (data.ok) {
+          // Langsung redirect otomatis tanpa diblokir sandbox!
+          window.location.replace(data.url);
+        } else {
+          document.getElementById("msg").innerHTML =
+            `Sesi kedaluwarsa (${data.reason}). <br><br><a href="${data.updateUrl}">Klik di sini untuk perbarui sesi</a>`;
+        }
+      })
+      .catch(() => {
+        document.getElementById("msg").textContent = "Gagal terhubung ke server token.";
+      });
+  </script>
+</body>
+</html>
